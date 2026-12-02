@@ -20,7 +20,7 @@ resource "aws_subnet" "private_subnet_1a" {
   cidr_block        = "172.16.10.0/24"
   availability_zone = "us-east-1a"
   tags = {
-    Name = "private-subnet-1a-3"
+    Name = "private-subnet-1a"
   }
 }
 
