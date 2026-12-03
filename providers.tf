@@ -10,4 +10,12 @@ terraform {
 provider "aws" {
   # Configuration options
   region = "us-east-1"
+
+  default_tags {
+    tags = {
+      Turma       = "clc16"
+      Project     = "clc16-network-iac"
+      Environment = "dev"
+    }
+  }
 }

@@ -1,8 +1,22 @@
+resource "aws_flow_log" "clc_vpc_flow_log" {
+  log_destination      = "arn:aws:s3:::terraform-state-stwart-clc-16-545454455192-us-east-1-an"
+  log_destination_type = "s3"
+  traffic_type         = "ALL"
+  vpc_id               = aws_vpc.clc_vpc.id
+}
+
+resource "aws_default_security_group" "clc_vpc_default_sg" {
+  vpc_id = aws_vpc.clc_vpc.id
+  tags = {
+    Name = "${var.vpc_name}-${var.env}-default-sg"
+  }
+}
+
 resource "aws_vpc" "clc_vpc" {
   cidr_block       = "172.16.0.0/16"
   instance_tenancy = "default"
   tags = {
-    Name = "clc-vpc"
+    Name = "${var.vpc_name}-${var.env}"
   }
 }
 
@@ -11,7 +25,7 @@ resource "aws_subnet" "public_subnet_1a" {
   cidr_block        = "172.16.1.0/24"
   availability_zone = "us-east-1a"
   tags = {
-    Name = "public-subnet-1a"
+    Name = "${var.pub_subnet_1a_name}-${var.env}"
   }
 }
 
@@ -20,7 +34,7 @@ resource "aws_subnet" "private_subnet_1a" {
   cidr_block        = "172.16.10.0/24"
   availability_zone = "us-east-1a"
   tags = {
-    Name = "private-subnet-1a"
+    Name = "${var.priv_subnet_1a_name}-${var.env}"
   }
 }
 
@@ -29,7 +43,7 @@ resource "aws_subnet" "private_subnet_1c" {
   cidr_block        = "172.16.20.0/24"
   availability_zone = "us-east-1c"
   tags = {
-    Name = "private-subnet-1c"
+    Name = "${var.priv_subnet_1c_name}-${var.env}"
   }
 }
 
@@ -38,7 +52,7 @@ resource "aws_subnet" "public_subnet_1c" {
   cidr_block        = "172.16.30.0/24"
   availability_zone = "us-east-1c"
   tags = {
-    Name = "public-subnet-1c"
+    Name = "${var.pub_subnet_1c_name}-${var.env}"
   }
 }
 
