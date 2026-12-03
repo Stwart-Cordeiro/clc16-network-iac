@@ -5,7 +5,7 @@ variable "env" {
 
 variable "vpc_name" {
   type    = string
-  default = "clc16-vpc"
+  default = "Stwart-clc16-vpc"
 }
 
 variable "pub_subnet_1a_name" {
